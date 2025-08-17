@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip --version)",
+      "Bash(pip3:*)",
+      "Bash(python3:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(./start_postgres.sh:*)",
+      "Bash(docker exec:*)"
+    ],
+    "deny": []
+  }
+}
