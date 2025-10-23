@@ -1,0 +1,64 @@
+# Arquivo de configuração de exemplo
+# Copie para config.yaml e ajuste os valores
+
+database:
+  host: localhost
+  port: 5432
+  database: seu_banco
+  user: seu_usuario
+  password: sua_senha
+
+# Configurações de logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: logs/partitioning_ml.log
+
+# Configurações de Machine Learning
+ml:
+  # Diretório para salvar modelos treinados
+  models_dir: models/
+
+  # Número mínimo de exemplos para treinamento
+  min_training_samples: 100
+
+  # Usar modelo pré-treinado (se disponível)
+  use_pretrained: false
+
+  # Caminho para modelo pré-treinado
+  pretrained_model_path: models/pretrained_model.pkl
+
+# Configurações de análise
+analysis:
+  # Tamanho mínimo da tabela (GB) para recomendar particionamento
+  min_table_size_gb: 1.0
+
+  # Número mínimo de tuplas para recomendar particionamento
+  min_tuple_count: 100000
+
+  # Threshold de sequential scans para considerar particionamento
+  high_seq_scan_threshold: 1000
+
+# Configurações de particionamento
+partitioning:
+  # Número padrão de partições se não calculado automaticamente
+  default_num_partitions: 12
+
+  # Tamanho máximo recomendado por partição (GB)
+  max_partition_size_gb: 50
+
+  # Criar partições futuras automaticamente (para range de datas)
+  create_future_partitions: true
+
+  # Número de meses futuros para criar (se aplicável)
+  future_months: 3
+
+# Configurações de performance
+performance:
+  # Executar benchmark após particionamento
+  run_benchmarks: false
+
+  # Número de execuções para benchmark
+  benchmark_runs: 5
+
+  # Timeout para queries de benchmark (segundos)
+  benchmark_timeout: 300
